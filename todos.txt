@@ -1,0 +1,134 @@
+diff --git a/boards/ip/hdl_coder/OFDM_Rx_HW.slx b/boards/ip/hdl_coder/OFDM_Rx_HW.slx
+index c9c2f3f..797786d 100644
+Binary files a/boards/ip/hdl_coder/OFDM_Rx_HW.slx and b/boards/ip/hdl_coder/OFDM_Rx_HW.slx differ
+diff --git a/boards/ip/hdl_coder/OFDM_Tx_HW.slx b/boards/ip/hdl_coder/OFDM_Tx_HW.slx
+index 4b8d90b..a8fa52e 100644
+Binary files a/boards/ip/hdl_coder/OFDM_Tx_HW.slx and b/boards/ip/hdl_coder/OFDM_Tx_HW.slx differ
+diff --git a/rfsoc_ofdm/inspector.py b/rfsoc_ofdm/inspector.py
+index 6bdb5ce..c13b88f 100644
+--- a/rfsoc_ofdm/inspector.py
++++ b/rfsoc_ofdm/inspector.py
+@@ -41,7 +41,6 @@ class Inspector(DefaultHierarchy):
+     def set_plotting_rate(self, rate):
+         self._plotting_rate = rate
+         self._plot_controller.t = rate
+-        
+     def set_shape(self, shape):
+         """Set the buffer shape by first freeing the existing buffer
+         and then allocating a new buffer with the given tuple. Obtain the
+@@ -56,7 +55,7 @@ class Inspector(DefaultHierarchy):
+         for i in shape:  
+             product *= i
+         self.data_inspector_module.packetsize = product
+-        
++     
+     def get_frame(self):
+         """Get a single buffer of time data from the logic fabric
+         """
+diff --git a/rfsoc_ofdm/overlay.py b/rfsoc_ofdm/overlay.py
+index 9b0241b..89166ec 100644
+--- a/rfsoc_ofdm/overlay.py
++++ b/rfsoc_ofdm/overlay.py
+@@ -64,7 +64,7 @@ class Overlay(Overlay):
+ 
+         self.configure_adcs(sample_freq=fs)
+         self.configure_dacs()
+-        
++        #TODO add sensing inspector 
+         self.inspectors = {'transmitter' : self.InspectorTransmitter,
+                            'receiver' : self.InspectorReceiver,
+                            'constellation' : self.InspectorConstellation}
+@@ -125,6 +125,7 @@ class Overlay(Overlay):
+         """
+         """
+         
++        #TODO for the Sensing inspector set shape to 4096
+         for inspector in self.inspectors.values():
+             inspector.set_shape(shape=shape)
+         
+@@ -151,6 +152,7 @@ class Overlay(Overlay):
+         """
+         """
+         
++        #TODO look into setting up how to add our graphs to the loopback program
+         # Prepare children widgets for tab containers
+         transmit_chtime = ipw.VBox([self.inspectors['transmitter'].time_plot(),
+                                     ipw.HBox([self.inspectors['transmitter'].channel_widget.get_widget(),
+diff --git a/rfsoc_ofdm/sdr_plots.py b/rfsoc_ofdm/sdr_plots.py
+index 2d4bb30..7a6d65c 100644
+--- a/rfsoc_ofdm/sdr_plots.py
++++ b/rfsoc_ofdm/sdr_plots.py
+@@ -241,4 +241,71 @@ class ConstellationPlot():
+         
+     def get_widget(self):
+         return self._plot
+-    
+\ No newline at end of file
++    
++class RangeDoppler():
++    def __init__(self,
++                 data,
++                 animation_period=50,
++                 height=600,
++                 width=600,
++                 autosize=True):
++        """Creates a new plot object for plotting Range Doppler maps."""
++        
++        #TODO look into how this init works.
++        self._data = data
++        self._animation_period = 50
++        self._width = width
++        self._height = height
++        self._axisrange = [-1.5, 1.5]
++        self._autosize = autosize
++        self._complex = isinstance(self._data[0], complex)
++        
++        if not self._complex:
++            raise Exception('Input data is not of type complex.')
++        
++        self._layout = {
++            'hovermode' : 'closest',
++            'height' : self._height,
++            'width' : self._width,
++            'autosize' : self._autosize,
++            'xaxis' : {
++                'range' : self._axisrange,
++                'title' : 'Doppler'
++            },
++            'yaxis' : {
++                'range' : self._axisrange,
++                'title' : 'Range'
++            },
++            'title' : 'Range Doppler Map'
++        }
++        #TODO update this data to be how our data is structured
++        #should be abs value of the two complex parts
++        #plotted with kawgs
++        self._plot = go.FigureWidget(
++            layout = self._layout,
++            data = [{
++                'mode' : 'markers',
++                'x' : np.real(self._data),
++                'y' : np.imag(self._data)
++            }])
++ 
++    def set_axisrange(self, axisrange):
++        #TODO look into what are axis range is based on base band
++        self._axisrange = axisrange
++        self._plot.layout.yaxis.range = axisrange
++        self._plot.layout.xaxis.range = axisrange
++        
++    def update_data(self, data):
++        #TODO figure out how the data is passed
++        """Update the frame of data currently on the canvas
++        """
++        
++        if not isinstance(data[0], complex):
++            raise Exception('Input data is not of type complex.')
++        self._data = data
++        
++        self._plot.data[0].update({'x' : np.real(self._data),
++                                   'y' : np.imag(self._data)})        
++        
++    def get_widget(self):
++        return self._plot

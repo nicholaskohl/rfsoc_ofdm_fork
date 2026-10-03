@@ -1,0 +1,8 @@
+Count - 2
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QCORR/QUAD_MAP1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/QCORR/QUAD_MAP1
+
+Count - 2
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QUAD_MAP/QUAD_DETERM1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/QUAD_MAP/QUAD_DETERM1
+

@@ -241,4 +241,66 @@ class ConstellationPlot():
         
     def get_widget(self):
         return self._plot
+ class RangeDopplerPlot():
+    def __init__(self,
+                 data,
+                 animation_period=50,
+                 height=600,
+                 width=600,
+                 autosize=True):
+        """create a new plot for plotting range doppler samples"""
+        
+        self._data = data
+        self._animation_period = 50
+        self._width = width
+        self._height = height
+        self._axisrange = [-1.5, 1.5]
+        self._autosize = autosize
+        self._complex = isinstance(self._data[0], complex)
+        
+        if not self._complex:
+            raise Exception('Input data is not of type complex.')
+        
+        self._layout = {
+            'hovermode' : 'closest',
+            'height' : self._height,
+            'width' : self._width,
+            'autosize' : self._autosize,
+            'xaxis' : {
+                'range' : self._axisrange,
+                'title' : 'Doppler bins'
+            },
+            'yaxis' : {
+                'range' : self._axisrange,
+                'title' : 'Range bins'
+            },
+            'title' : 'Range Doppler plot'
+        }
+        
+        self._plot = go.FigureWidget(
+            layout = self._layout,
+            data = [{
+                'mode' : 'markers',
+                'x' : np.real(self._data),
+                'y' : np.imag(self._data)
+            }])
+        
+    def set_axisrange(self, axisrange):
+        self._axisrange = axisrange
+        self._plot.layout.yaxis.range = axisrange
+        self._plot.layout.xaxis.range = axisrange
+        
+    def update_data(self, data):
+        """Update the frame of data currently on the canvas
+        """
+        
+        if not isinstance(data[0], complex):
+            raise Exception('Input data is not of type complex.')
+        self._data = data
+        
+        self._plot.data[0].update({'x' : np.real(self._data),
+                                   'y' : np.imag(self._data)})        
+        
+    def get_widget(self):
+        return self._plot
     

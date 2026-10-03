@@ -67,7 +67,9 @@ class Overlay(Overlay):
         
         self.inspectors = {'transmitter' : self.InspectorTransmitter,
                            'receiver' : self.InspectorReceiver,
-                           'constellation' : self.InspectorConstellation}
+                           'constellation' : self.InspectorConstellation,
+                           'sensing' : self.InspectorSensing}
+
           
         self.initialise_receiver()
         self.initialise_transmitter()
@@ -126,7 +128,11 @@ class Overlay(Overlay):
         """
         
         for inspector in self.inspectors.values():
-            inspector.set_shape(shape=shape)
+            if  self.inspectors["sensing"] == inspector:
+                print("we entered this value!")
+                inspector.set_shape(shape=(4096,))
+            else:
+                inspector.set_shape(shape=shape)
         
         
     def initialise_transmitter(self, enable=1, gain=1):

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MF0 version="1.1" packageUris="http://schema.mathworks.com/mf0/faultinfo_datamodel/R2021a">
+  <faultinfo.FaultContainerSet type="faultinfo.FaultContainerSet" uuid="d646c90c-6a20-4ca2-a30e-0f635e05e95d">
+    <conditionals type="faultinfo.conditional.Conditional" uuid="b966738f-4621-43df-ad4a-09b04e212584">
+      <condition>x == true</condition>
+      <mustBeLogged>false</mustBeLogged>
+      <name>SampleConditional</name>
+      <resyncRefBlkID></resyncRefBlkID>
+      <resyncUUID>00000000-0000-0000-0000-000000000000</resyncUUID>
+      <symbols type="faultinfo.conditional.ExpressionSymbol" uuid="16358074-dbaf-4569-8d4d-5f12e13adbed">
+        <expression>true</expression>
+        <name>x</name>
+      </symbols>
+    </conditionals>
+    <isEnabled>false</isEnabled>
+    <lastUpdatedAt>2026-10-03T12:39:00</lastUpdatedAt>
+    <modelName>OFDM_Rx_HW</modelName>
+    <modelUUID>131ab476-e1f1-4c26-bb9e-36086ff78a5c</modelUUID>
+  </faultinfo.FaultContainerSet>
+</MF0>

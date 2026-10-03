@@ -1,0 +1,872 @@
+<html>
+<head>
+<link rel="stylesheet" type="text/css" href="rtwreport.css" /><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>
+Hierarchy Flattening Report for OFDM_Rx_HW
+</title>
+
+</head>
+<body bgcolor="#ffffff" link="0033CC" vlink="#666666" onload="try {if (top) {if (top.rtwPageOnLoad) top.rtwPageOnLoad('rtwIdFlattenHierarchy'); else local_onload();}} catch(err) {};">
+<font SIZE="+2" COLOR="#000066">
+Hierarchy Flattening Report for OFDM_Rx_HW
+</font>
+<br /><br /><br /><script>
+<!--
+function hdlTableShrink(o,tagNameStr)
+{
+var temp = document.getElementsByName(tagNameStr);
+if (temp[0].style.display == "")
+{
+	temp[0].style.display = "none";
+	o.innerHTML = '<span style="font-family:monospace">[+]</span>';
+}
+else
+{
+	temp[0].style.display = "";
+	o.innerHTML = '<span style="font-family:monospace">[-]</span>';
+}
+}
+// -->
+</script>
+<script>
+<!--
+function hdlTableCollapseAll(o, numNtks, numComps)
+{
+	var id = "";
+	for (i = 1; i <= numNtks; i++)
+	{
+		for (j = 1; j <= numComps; j++)
+		{
+			id = "Multiply" + "_" + i + "_" + j;
+			var temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+			id = "Adder" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+			id = "Subtractor" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+			id = "Register" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+			id = "RAM" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+			id = "Multiplexer" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "none";
+			}
+		}
+	}
+	var collapsibles = document.getElementsByName('collapsible');
+	for (i = 0; i < collapsibles.length; i++)
+	{
+		collapsibles[i].innerHTML = '<span style="font-family:monospace">[+]</span>';
+	}
+}
+// -->
+</script>
+<script>
+<!--
+function hdlTableExpandAll(o, numNtks, numComps)
+{
+	var id = "";
+	for (i = 1; i <= numNtks; i++)
+	{
+		for (j = 1; j <= numComps; j++)
+		{
+			id = "Multiply" + "_" + i + "_" + j;
+			var temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+			id = "Adder" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+			id = "Subtractor" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+			id = "Register" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+			id = "RAM" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+			id = "Multiplexer" + "_" + i + "_" + j;
+			temp = document.getElementsByName(id);
+			if (temp != null && temp.length > 0)
+			{
+				temp[0].style.display = "";
+			}
+		}
+	}
+	var collapsibles = document.getElementsByName('collapsible');
+	for (i = 0; i < collapsibles.length; i++)
+	{
+		collapsibles[i].innerHTML = '<span style="font-family:monospace">[-]</span>';
+	}
+}
+// -->
+</script>
+<a name="List of subsystems:">
+<font size="+1" color="#000066">
+<b class="midprod">
+List of subsystems:
+</b>
+
+</font>
+
+</a>
+<br /><br /><b>
+<li>'FlattenHierarchy' turned 'on':</li>
+</b>
+<span name="collapsible" id="collapsible" style="font-family:monospace" onclick="hdlTableShrink(this, 'onList')" onmouseover="this.style.cursor = 'pointer'">
+[+]
+</span>
+<span name="onList" id="onList" style="display: none;">
+<ul class="SystemdefinedCollapse" id="932cf6d8-7303-41ff-9f96-97b5ad907231" dataCollapse="off">
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8859')" name="code2model" class="code2model">
+HDL Counter3
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8845')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8846')" name="code2model" class="code2model">
+InvLLTF
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8866')" name="code2model" class="code2model">
+HDL Counter1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8867')" name="code2model" class="code2model">
+HDL Counter2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9255')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9256')" name="code2model" class="code2model">
+HDL Counter1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9257')" name="code2model" class="code2model">
+READ_ADDRESS
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9269')" name="code2model" class="code2model">
+HDL Counter2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9332')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9333')" name="code2model" class="code2model">
+LUT
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9356')" name="code2model" class="code2model">
+SAMPLE_COUNTER
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9363')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9376')" name="code2model" class="code2model">
+HDL Counter1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9379')" name="code2model" class="code2model">
+PilotValue_LUT1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9380')" name="code2model" class="code2model">
+Polarity_LUT1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9751')" name="code2model" class="code2model">
+SAMPLE_COUNTER
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9758')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9771')" name="code2model" class="code2model">
+HDL Counter1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9774')" name="code2model" class="code2model">
+PilotValue_LUT1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9775')" name="code2model" class="code2model">
+Polarity_LUT1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9833')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9848')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9879')" name="code2model" class="code2model">
+HDL Counter
+</a>
+
+</li>
+
+</ul>
+<span class="SDCollapseControl" onclick="collapseSD(this, '932cf6d8-7303-41ff-9f96-97b5ad907231')" onmouseover="this.style.cursor = 'pointer'">
+&#8743; Less
+</span>
+<br />
+</span>
+<br /><br /><b>
+<li>'FlattenHierarchy' turned 'off':</li>
+</b>
+<span name="collapsible" id="collapsible" style="font-family:monospace" onclick="hdlTableShrink(this, 'offList')" onmouseover="this.style.cursor = 'pointer'">
+[+]
+</span>
+<span name="offList" id="offList" style="display: none;">
+<ul class="SystemdefinedCollapse" id="269f85d4-5722-491b-82d5-16bfe6e37bb4" dataCollapse="off">
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9876')" name="code2model" class="code2model">
+Frame Detection
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9238')" name="code2model" class="code2model">
+QUAD_DETERM1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9231')" name="code2model" class="code2model">
+QUAD_MAP1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9957')" name="code2model" class="code2model">
+ThreshMult
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9951')" name="code2model" class="code2model">
+Sq1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9945')" name="code2model" class="code2model">
+Sq
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9936')" name="code2model" class="code2model">
+MagPhase
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9923')" name="code2model" class="code2model">
+CIC_ma1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9912')" name="code2model" class="code2model">
+CIC_ma
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9901')" name="code2model" class="code2model">
+AutoCorr
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9889')" name="code2model" class="code2model">
+Abs2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9886')" name="code2model" class="code2model">
+SchmidlCoxMetric 
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9874')" name="code2model" class="code2model">
+Frame Detection Valid Gen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9865')" name="code2model" class="code2model">
+FrameDetect
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9855')" name="code2model" class="code2model">
+Delay
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9842')" name="code2model" class="code2model">
+dataValidGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9835')" name="code2model" class="code2model">
+RisingEdge
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9830')" name="code2model" class="code2model">
+PreambleValidGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9827')" name="code2model" class="code2model">
+ControlSigGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9815')" name="code2model" class="code2model">
+RsingEdge
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9800')" name="code2model" class="code2model">
+CoarseFreqCorr
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9797')" name="code2model" class="code2model">
+Synchronisation
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9778')" name="code2model" class="code2model">
+ToComplex1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9763')" name="code2model" class="code2model">
+pilotGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9753')" name="code2model" class="code2model">
+SymbolCounter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9747')" name="code2model" class="code2model">
+SampleCounter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9734')" name="code2model" class="code2model">
+CtrlSigGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9730')" name="code2model" class="code2model">
+PilotCtrlGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9705')" name="code2model" class="code2model">
+CIC_MA
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9700')" name="code2model" class="code2model">
+PhaseEst
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9686')" name="code2model" class="code2model">
+QUAD_MAP
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9679')" name="code2model" class="code2model">
+QCORR
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9674')" name="code2model" class="code2model">
+GAIN_CORR1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9669')" name="code2model" class="code2model">
+GAIN_CORR
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9594')" name="code2model" class="code2model">
+Cell9
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9573')" name="code2model" class="code2model">
+Cell8
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9552')" name="code2model" class="code2model">
+Cell7
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9531')" name="code2model" class="code2model">
+Cell6
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9510')" name="code2model" class="code2model">
+Cell5
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9489')" name="code2model" class="code2model">
+Cell4
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9468')" name="code2model" class="code2model">
+Cell3
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9447')" name="code2model" class="code2model">
+Cell2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9426')" name="code2model" class="code2model">
+Cell1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9405')" name="code2model" class="code2model">
+Cell0
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9401')" name="code2model" class="code2model">
+CordicRotate
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9397')" name="code2model" class="code2model">
+PhaseTracking_2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9383')" name="code2model" class="code2model">
+ToComplex1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9368')" name="code2model" class="code2model">
+pilotGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9358')" name="code2model" class="code2model">
+SymbolCounter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9352')" name="code2model" class="code2model">
+SampleCounter
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9343')" name="code2model" class="code2model">
+CtrlSigGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9339')" name="code2model" class="code2model">
+PilotCtrlGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9321')" name="code2model" class="code2model">
+PhaseErrorEst
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9308')" name="code2model" class="code2model">
+PilotEq
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9299')" name="code2model" class="code2model">
+MoveAvg
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9290')" name="code2model" class="code2model">
+Gradient
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9276')" name="code2model" class="code2model">
+GradientEstimate 
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9265')" name="code2model" class="code2model">
+dataValidGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9258')" name="code2model" class="code2model">
+READ_CTRL
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9247')" name="code2model" class="code2model">
+DataArrange
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9234')" name="code2model" class="code2model">
+QUAD_MAP
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9227')" name="code2model" class="code2model">
+QCORR
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9220')" name="code2model" class="code2model">
+GAIN_CORR1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9214')" name="code2model" class="code2model">
+GAIN_CORR
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9139')" name="code2model" class="code2model">
+Cell9
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9118')" name="code2model" class="code2model">
+Cell8
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9097')" name="code2model" class="code2model">
+Cell7
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9076')" name="code2model" class="code2model">
+Cell6
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9055')" name="code2model" class="code2model">
+Cell5
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9034')" name="code2model" class="code2model">
+Cell4
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:9013')" name="code2model" class="code2model">
+Cell3
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8992')" name="code2model" class="code2model">
+Cell2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8971')" name="code2model" class="code2model">
+Cell1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8950')" name="code2model" class="code2model">
+Cell0
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8946')" name="code2model" class="code2model">
+CordicRotate
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8942')" name="code2model" class="code2model">
+PhaseTracking_1
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8929')" name="code2model" class="code2model">
+FFT
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8908')" name="code2model" class="code2model">
+Divide
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8898')" name="code2model" class="code2model">
+Complex Mult
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8886')" name="code2model" class="code2model">
+Abs2
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8882')" name="code2model" class="code2model">
+Equalise
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8861')" name="code2model" class="code2model">
+WriteEnbAddrGen
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8833')" name="code2model" class="code2model">
+ChanEst
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8829')" name="code2model" class="code2model">
+ChannelEstimate
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8824')" name="code2model" class="code2model">
+ChannelEstEq
+</a>
+
+</li>
+<li>
+<a href="matlab:coder.internal.code2model('OFDM_Rx_HW:8815')" name="code2model" class="code2model">
+OFDMRx
+</a>
+
+</li>
+
+</ul>
+<span class="SDCollapseControl" onclick="collapseSD(this, '269f85d4-5722-491b-82d5-16bfe6e37bb4')" onmouseover="this.style.cursor = 'pointer'">
+&#8743; Less
+</span>
+<br />
+</span>
+<br /><br /><a name="Flattening Status:">
+<font size="+1" color="#000066">
+<b class="midprod">
+Flattening Status:
+</b>
+
+</font>
+
+</a>
+<br /><br />'Hierarchical flattening' was successful.<br /><br /><a name="Generated Model">
+<font size="+1" color="#000066">
+<b class="midprod">
+Generated Model
+</b>
+
+</font>
+
+</a>
+<br /><br /><table width="100%" border="1">
+<tr style="background-color: #eeeeff">
+<td align="left" valign="top" style="border-style: none">
+Generated model after the transformation
+</td>
+<td align="left" valign="top" style="border-style: none">
+<a href="matlab:open_system('/home/rfsocteam/Desktop/Nicholas_testbed/rfsoc_ofdm/boards/ip/hdl_coder/home/rfsocteam/Desktop/Nicholas_testbed/rfsoc_ofdm/boards/ip/hdl_coder/hdl_project/hdlsrc/OFDM_Rx_HW/gm_OFDM_Rx_HW')" class="callMATLAB" name="callMATLAB">gm_OFDM_Rx_HW</a>
+</td>
+
+</tr>
+
+</table>
+<br />
+</body>
+
+</html>

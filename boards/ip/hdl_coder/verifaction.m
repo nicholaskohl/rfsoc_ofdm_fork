@@ -1,0 +1,20 @@
+subplot(1,2,1)
+valid = out.channel_est_valid.data;
+data = out.channel_est.data;
+valid_indx = find(valid);
+t_data = data(valid_indx(1:4096));
+realPart = double(typecast(uint16(t_data(:)), 'int16')) / 2^14;
+imagPart = double(typecast(uint16(bitshift(t_data(:), -16)), 'int16')) / 2^14;
+z_soft = reshape(complex(realPart,imagPart),64,64);
+z_soft = single(ifft(z_soft,64,1));
+z_soft = single(fft(z_soft,64,2));
+imagesc(abs(fftshift(z_soft)));
+subplot(1,2,2);
+valid = out.fftvalid1.data;
+data = out.fftdata1.data;
+valid_indx = find(valid);
+t_data = data(valid_indx(1:4096));
+realPart = single(typecast(uint16(t_data(:)), 'int16')) / 2^14;
+imagPart = single(typecast(uint16(bitshift(t_data(:), -16)), 'int16')) / 2^14;
+z_hard = single(reshape(complex(realPart,imagPart),64,64).');
+imagesc(abs(fftshift(z_hard)));

@@ -82,6 +82,9 @@ class Inspector(DefaultHierarchy):
     
     def spectrum_plot(self):
         return self._f_plot.get_widget()
+    #CODE UPDATE STARTS here
+    def rangeDoppler_plot(self):
+        return self._rd_plot.get_widget()
     
     def time_plot(self):
         """Returns a time plot of inspected data

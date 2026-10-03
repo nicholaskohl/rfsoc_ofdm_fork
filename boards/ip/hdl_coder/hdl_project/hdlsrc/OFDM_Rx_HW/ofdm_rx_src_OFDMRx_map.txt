@@ -1,0 +1,130 @@
+ --> ofdm_rx_src_OFDMRx_pkg
+OFDMRx_tc --> ofdm_rx_src_OFDMRx_tc
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/ChannelEstimate/ChanEst --> ofdm_rx_src_ChanEst
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/ChannelEstimate/WriteEnbAddrGen --> ofdm_rx_src_WriteEnbAddrGen
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/ChannelEstimate/DualPortRAM_generic --> ofdm_rx_src_DualPortRAM_generic
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/ChannelEstimate --> ofdm_rx_src_ChannelEstimate
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/Equalise/Abs2 --> ofdm_rx_src_Abs2
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/Equalise/Complex Mult --> ofdm_rx_src_Complex_Mult
+Reciprocal1 --> ofdm_rx_src_Reciprocal1
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/Equalise/Divide --> ofdm_rx_src_Divide
+OFDM_Rx_HW/OFDMRx/ChannelEstEq/Equalise --> ofdm_rx_src_Equalise
+OFDM_Rx_HW/OFDMRx/ChannelEstEq --> ofdm_rx_src_ChannelEstEq
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_1/SimpleDualPortRAM_generic --> ofdm_rx_src_SimpleDualPortRAM_generic
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_1/SDFCommutator1 --> ofdm_rx_src_SDFCommutator1
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_1 --> ofdm_rx_src_RADIX22FFT_SDF1_1
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_1 --> ofdm_rx_src_RADIX22FFT_CTRL1_1
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_2/SDFCommutator2 --> ofdm_rx_src_SDFCommutator2
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_2 --> ofdm_rx_src_RADIX22FFT_SDF2_2
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_2 --> ofdm_rx_src_RADIX22FFT_CTRL1_2
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/TWDLROM_3_1 --> ofdm_rx_src_TWDLROM_3_1
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_3/Complex4Multiply --> ofdm_rx_src_Complex4Multiply
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_3/SDFCommutator3 --> ofdm_rx_src_SDFCommutator3
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_3 --> ofdm_rx_src_RADIX22FFT_SDF1_3
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_3 --> ofdm_rx_src_RADIX22FFT_CTRL1_3
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_4/SDFCommutator4 --> ofdm_rx_src_SDFCommutator4
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_4 --> ofdm_rx_src_RADIX22FFT_SDF2_4
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_4 --> ofdm_rx_src_RADIX22FFT_CTRL1_4
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/TWDLROM_5_1 --> ofdm_rx_src_TWDLROM_5_1
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_5/Complex4Multiply --> ofdm_rx_src_Complex4Multiply_block
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_5/SDFCommutator5 --> ofdm_rx_src_SDFCommutator5
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF1_5 --> ofdm_rx_src_RADIX22FFT_SDF1_5
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_5 --> ofdm_rx_src_RADIX22FFT_CTRL1_5
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_6/SDFCommutator6 --> ofdm_rx_src_SDFCommutator6
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_SDF2_6 --> ofdm_rx_src_RADIX22FFT_SDF2_6
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX22FFT_CTRL1_6 --> ofdm_rx_src_RADIX22FFT_CTRL1_6
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized/RADIX2FFT_bitNatural --> ofdm_rx_src_RADIX2FFT_bitNatural
+OFDM_Rx_HW/OFDMRx/FFT/FFT HDL Optimized --> ofdm_rx_src_FFT_HDL_Optimized
+OFDM_Rx_HW/OFDMRx/FFT --> ofdm_rx_src_FFT
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QCORR/QUAD_MAP1 --> ofdm_rx_src_QUAD_MAP1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QCORR --> ofdm_rx_src_QCORR
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QUAD_MAP/QUAD_DETERM1 --> ofdm_rx_src_QUAD_DETERM1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/QUAD_MAP --> ofdm_rx_src_QUAD_MAP
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell0 --> ofdm_rx_src_Cell0
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell1 --> ofdm_rx_src_Cell1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell2 --> ofdm_rx_src_Cell2
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell3 --> ofdm_rx_src_Cell3
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell4 --> ofdm_rx_src_Cell4
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell5 --> ofdm_rx_src_Cell5
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell6 --> ofdm_rx_src_Cell6
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell7 --> ofdm_rx_src_Cell7
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell8 --> ofdm_rx_src_Cell8
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/Cell9 --> ofdm_rx_src_Cell9
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/GAIN_CORR1 --> ofdm_rx_src_GAIN_CORR1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate/GAIN_CORR --> ofdm_rx_src_GAIN_CORR
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/CordicRotate --> ofdm_rx_src_CordicRotate
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/DataArrange/READ_CTRL --> ofdm_rx_src_READ_CTRL
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/DataArrange/dataValidGen --> ofdm_rx_src_dataValidGen
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/DataArrange --> ofdm_rx_src_DataArrange
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /Gradient --> ofdm_rx_src_Gradient
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /MoveAvg --> ofdm_rx_src_MoveAvg
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /PilotEq --> ofdm_rx_src_PilotEq
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /HDL_CMA_core/Quadrant_Mapper --> ofdm_rx_src_Quadrant_Mapper
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /HDL_CMA_core/CordicKernelMag --> ofdm_rx_src_CordicKernelMag
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate /HDL_CMA_core/Quadrant_Correction --> ofdm_rx_src_Quadrant_Correction
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/GradientEstimate  --> ofdm_rx_src_GradientEstimate
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PhaseErrorEst --> ofdm_rx_src_PhaseErrorEst
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen/SampleCounter --> ofdm_rx_src_SampleCounter
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen/SymbolCounter --> ofdm_rx_src_SymbolCounter
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen/pilotGen/ToComplex1 --> ofdm_rx_src_ToComplex1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen/pilotGen --> ofdm_rx_src_pilotGen
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen/CtrlSigGen --> ofdm_rx_src_CtrlSigGen
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1/PilotCtrlGen --> ofdm_rx_src_PilotCtrlGen
+OFDM_Rx_HW/OFDMRx/PhaseTracking_1 --> ofdm_rx_src_PhaseTracking_1
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/QCORR --> ofdm_rx_src_QCORR_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/QUAD_MAP --> ofdm_rx_src_QUAD_MAP_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell0 --> ofdm_rx_src_Cell0_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell1 --> ofdm_rx_src_Cell1_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell2 --> ofdm_rx_src_Cell2_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell3 --> ofdm_rx_src_Cell3_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell4 --> ofdm_rx_src_Cell4_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell5 --> ofdm_rx_src_Cell5_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell6 --> ofdm_rx_src_Cell6_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell7 --> ofdm_rx_src_Cell7_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell8 --> ofdm_rx_src_Cell8_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/Cell9 --> ofdm_rx_src_Cell9_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/GAIN_CORR1 --> ofdm_rx_src_GAIN_CORR1_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate/GAIN_CORR --> ofdm_rx_src_GAIN_CORR_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/CordicRotate --> ofdm_rx_src_CordicRotate_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PhaseEst/CIC_MA --> ofdm_rx_src_CIC_MA
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PhaseEst/HDL_CMA_core/Quadrant_Mapper --> ofdm_rx_src_Quadrant_Mapper_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PhaseEst/HDL_CMA_core/CordicKernelMag --> ofdm_rx_src_CordicKernelMag_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PhaseEst/HDL_CMA_core/Quadrant_Correction --> ofdm_rx_src_Quadrant_Correction_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PhaseEst --> ofdm_rx_src_PhaseEst
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen/SampleCounter --> ofdm_rx_src_SampleCounter_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen/SymbolCounter --> ofdm_rx_src_SymbolCounter_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen/pilotGen/ToComplex1 --> ofdm_rx_src_ToComplex1_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen/pilotGen --> ofdm_rx_src_pilotGen_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen/CtrlSigGen --> ofdm_rx_src_CtrlSigGen_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2/PilotCtrlGen --> ofdm_rx_src_PilotCtrlGen_block
+OFDM_Rx_HW/OFDMRx/PhaseTracking_2 --> ofdm_rx_src_PhaseTracking_2
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/RsingEdge --> ofdm_rx_src_RsingEdge
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized/DitherGen --> ofdm_rx_src_DitherGen
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized/WaveformGen/LookUpTableGen/Lookup Table1 --> ofdm_rx_src_Lookup_Table1
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized/WaveformGen/LookUpTableGen/Lookup Table2 --> ofdm_rx_src_Lookup_Table2
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized/WaveformGen/LookUpTableGen --> ofdm_rx_src_LookUpTableGen
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized/WaveformGen --> ofdm_rx_src_WaveformGen
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr/NCO HDL Optimized --> ofdm_rx_src_NCO_HDL_Optimized
+OFDM_Rx_HW/OFDMRx/Synchronisation/CoarseFreqCorr --> ofdm_rx_src_CoarseFreqCorr
+OFDM_Rx_HW/OFDMRx/Synchronisation/ControlSigGen/PreambleValidGen/RisingEdge --> ofdm_rx_src_RisingEdge
+OFDM_Rx_HW/OFDMRx/Synchronisation/ControlSigGen/PreambleValidGen --> ofdm_rx_src_PreambleValidGen
+OFDM_Rx_HW/OFDMRx/Synchronisation/ControlSigGen/dataValidGen --> ofdm_rx_src_dataValidGen_block
+OFDM_Rx_HW/OFDMRx/Synchronisation/ControlSigGen --> ofdm_rx_src_ControlSigGen
+OFDM_Rx_HW/OFDMRx/Synchronisation/Delay --> ofdm_rx_src_Delay
+OFDM_Rx_HW/OFDMRx/Synchronisation/FrameDetect/Frame Detection Valid Gen/Frame Detection --> ofdm_rx_src_Frame_Detection
+OFDM_Rx_HW/OFDMRx/Synchronisation/FrameDetect/Frame Detection Valid Gen --> ofdm_rx_src_Frame_Detection_Valid_Gen
+OFDM_Rx_HW/OFDMRx/Synchronisation/FrameDetect --> ofdm_rx_src_FrameDetect
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /Abs2 --> ofdm_rx_src_Abs2_block
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /AutoCorr --> ofdm_rx_src_AutoCorr
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /CIC_ma --> ofdm_rx_src_CIC_ma_block
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /CIC_ma1 --> ofdm_rx_src_CIC_ma1
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /MagPhase/HDL_CMA_core/Quadrant_Mapper --> ofdm_rx_src_Quadrant_Mapper_block1
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /MagPhase/HDL_CMA_core/CordicKernelMag --> ofdm_rx_src_CordicKernelMag_block1
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /MagPhase/HDL_CMA_core/Quadrant_Correction --> ofdm_rx_src_Quadrant_Correction_block1
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /MagPhase --> ofdm_rx_src_MagPhase
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /Sq --> ofdm_rx_src_Sq
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /Sq1 --> ofdm_rx_src_Sq1
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric /ThreshMult --> ofdm_rx_src_ThreshMult
+OFDM_Rx_HW/OFDMRx/Synchronisation/SchmidlCoxMetric  --> ofdm_rx_src_SchmidlCoxMetric
+OFDM_Rx_HW/OFDMRx/Synchronisation --> ofdm_rx_src_Synchronisation
+OFDM_Rx_HW/OFDMRx --> ofdm_rx_src_OFDMRx
