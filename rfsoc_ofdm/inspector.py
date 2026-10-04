@@ -8,7 +8,7 @@ from pynq import allocate
 import numpy as np
 import math
 from .quick_widgets import DropDown
-from .sdr_plots import TimePlot, ConstellationPlot, SpectrumAnalyser
+from .sdr_plots import TimePlot, ConstellationPlot, SpectrumAnalyser,RangeDopplerPlot
 from .dma_timer import DmaTimer
 
 
@@ -33,6 +33,12 @@ class Inspector(DefaultHierarchy):
         self._t_plot = TimePlot(self._data, animation_period=0)
         self._c_plot = ConstellationPlot(self._data, animation_period=0)
         self._f_plot = SpectrumAnalyser(self._data, fs=sample_freq, animation_period=0)
+        #this has been implemented to my understanding
+        #pass some testing data to help it BESURE TO NOT HAVE THIS BE A PERMINATE THING
+        #TEMPORY testing data
+        temp = np.zeros(4096,dtype=np.complex)
+        temp[61] = 0.825 + 0.000j
+        self._rd_plot = RangeDopplerPlot(temp, animation_period=0)
         self._plot_controller = DmaTimer(self._update_data, self.get_frame, self._plotting_rate)
         
     def set_frequency(self, fs):

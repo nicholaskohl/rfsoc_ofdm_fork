@@ -241,7 +241,8 @@ class ConstellationPlot():
         
     def get_widget(self):
         return self._plot
- class RangeDopplerPlot():
+
+class RangeDopplerPlot():
     def __init__(self,
                  data,
                  animation_period=50,
@@ -249,18 +250,22 @@ class ConstellationPlot():
                  width=600,
                  autosize=True):
         """create a new plot for plotting range doppler samples"""
-        
-        self._data = data
+        temp = np.array(data) 
+        temp = np.resize(temp, (64, 64) )
+        temp = np.transpose(temp)
+        temp = np.fft.fftshift(temp)
+        self._data = temp 
         self._animation_period = 50
         self._width = width
         self._height = height
-        self._axisrange = [-1.5, 1.5]
+        self._axisrange = [0, 64]
         self._autosize = autosize
+        """
         self._complex = isinstance(self._data[0], complex)
         
         if not self._complex:
             raise Exception('Input data is not of type complex.')
-        
+        """ 
         self._layout = {
             'hovermode' : 'closest',
             'height' : self._height,
@@ -277,14 +282,14 @@ class ConstellationPlot():
             'title' : 'Range Doppler plot'
         }
         
+        #look into this
+        #not finished
         self._plot = go.FigureWidget(
             layout = self._layout,
-            data = [{
-                'mode' : 'markers',
-                'x' : np.real(self._data),
-                'y' : np.imag(self._data)
-            }])
-        
+            data = [ go.Heatmap(z=np.abs(self._data), 
+                    colorbar=dict(title="magnitude"))
+               ]
+              )
     def set_axisrange(self, axisrange):
         self._axisrange = axisrange
         self._plot.layout.yaxis.range = axisrange
@@ -294,12 +299,14 @@ class ConstellationPlot():
         """Update the frame of data currently on the canvas
         """
         
-        if not isinstance(data[0], complex):
-            raise Exception('Input data is not of type complex.')
-        self._data = data
+#        if not isinstance(data[0], complex):
+#            raise Exception('Input data is not of type complex.')
+        temp = np.array(data) 
+        temp = np.resize(temp, (64, 64) )
+        self._data = temp
+#       self._data = data
         
-        self._plot.data[0].update({'x' : np.real(self._data),
-                                   'y' : np.imag(self._data)})        
+        self._plot.data[0].update(z=np.abs(self._data))        
         
     def get_widget(self):
         return self._plot
