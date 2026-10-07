@@ -39,7 +39,11 @@ class Inspector(DefaultHierarchy):
         temp = np.zeros(4096,dtype=np.complex)
         temp[61] = 0.825 + 0.000j
         self._rd_plot = RangeDopplerPlot(temp, animation_period=0)
+        #look into a plot timer for the range doppler
         self._plot_controller = DmaTimer(self._update_data, self.get_frame, self._plotting_rate)
+        #add some sensing exclusive data here
+        #probably sensing_update_data sensing_get_frame, sensing_plotting_rate
+        self._sensing_plot_controller = DmaTimer(self.update_data,self.get_frame,self._plotting_rate)
         
     def set_frequency(self, fs):
         self._f_plot.set_frequency(fs)

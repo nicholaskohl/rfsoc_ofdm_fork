@@ -295,6 +295,7 @@ class RangeDopplerPlot():
         self._plot.layout.yaxis.range = axisrange
         self._plot.layout.xaxis.range = axisrange
         
+        #should be finished and read, just need the actual data!
     def update_data(self, data):
         """Update the frame of data currently on the canvas
         """
@@ -303,6 +304,8 @@ class RangeDopplerPlot():
 #            raise Exception('Input data is not of type complex.')
         temp = np.array(data) 
         temp = np.resize(temp, (64, 64) )
+        temp = np.transpose(temp)
+        temp = np.fft.fftshift(temp)
         self._data = temp
 #       self._data = data
         
