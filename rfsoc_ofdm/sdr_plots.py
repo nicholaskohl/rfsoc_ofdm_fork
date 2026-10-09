@@ -252,7 +252,6 @@ class RangeDopplerPlot():
         """create a new plot for plotting range doppler samples"""
         temp = np.array(data) 
         temp = np.resize(temp, (64, 64) )
-        temp = np.transpose(temp)
         temp = np.fft.fftshift(temp)
         self._data = temp 
         self._animation_period = 50
@@ -304,7 +303,6 @@ class RangeDopplerPlot():
 #            raise Exception('Input data is not of type complex.')
         temp = np.array(data) 
         temp = np.resize(temp, (64, 64) )
-        temp = np.transpose(temp)
         temp = np.fft.fftshift(temp)
         self._data = temp
 #       self._data = data

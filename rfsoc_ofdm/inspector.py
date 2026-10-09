@@ -30,6 +30,7 @@ class Inspector(DefaultHierarchy):
         else:
             self._data = np.zeros(self.data_inspector_module.packetsize, dtype=np.complex)
             
+        self._data_sensing
         self._t_plot = TimePlot(self._data, animation_period=0)
         self._c_plot = ConstellationPlot(self._data, animation_period=0)
         self._f_plot = SpectrumAnalyser(self._data, fs=sample_freq, animation_period=0)
@@ -43,7 +44,7 @@ class Inspector(DefaultHierarchy):
         self._plot_controller = DmaTimer(self._update_data, self.get_frame, self._plotting_rate)
         #add some sensing exclusive data here
         #probably sensing_update_data sensing_get_frame, sensing_plotting_rate
-        self._sensing_plot_controller = DmaTimer(self.update_data,self.get_frame,self._plotting_rate)
+        self._sensing_plot_controller = DmaTimer(self._update_sensing,self.get_frame,self._plotting_rate)
         
     def set_frequency(self, fs):
         self._f_plot.set_frequency(fs)
@@ -82,7 +83,12 @@ class Inspector(DefaultHierarchy):
             return self._scale_data(c_data)
         else:
             return c_data
-    
+
+    def _update_sensing(self, data):
+        self._data_sensing = data
+        self._rd_plot.update_data(data)  
+
+        
     def _update_data(self, data):
         """Update the timer and constellation plots with new data"""
         self._data = data
