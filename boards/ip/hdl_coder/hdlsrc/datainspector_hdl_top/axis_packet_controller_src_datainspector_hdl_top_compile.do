@@ -1,0 +1,6 @@
+vlib work
+vcom  axis_packet_controller_src_datainspector_hdl_top_pkg.vhd
+vcom  axis_packet_controller_src_control.vhd
+vcom  axis_packet_controller_src_SimpleDualPortRAM_generic.vhd
+vcom  axis_packet_controller_src_HDL_FIFO.vhd
+vcom  axis_packet_controller_src_datainspector_hdl_top.vhd
