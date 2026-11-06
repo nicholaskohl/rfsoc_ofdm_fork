@@ -23,28 +23,23 @@ class Inspector(DefaultHierarchy):
         
         self._autoscale = autoscale
         self._plotting_rate = plotting_rate
+        print(self.data_inspector_module.packetsize*2)
         self.buffer = allocate(shape=(int(self.data_inspector_module.packetsize*2),), dtype=np.int16)
-        
+         
         if init_data:
             self._data = self.get_frame()
         else:
             self._data = np.zeros(self.data_inspector_module.packetsize, dtype=np.complex)
             
-        self._data_sensing
         self._t_plot = TimePlot(self._data, animation_period=0)
         self._c_plot = ConstellationPlot(self._data, animation_period=0)
         self._f_plot = SpectrumAnalyser(self._data, fs=sample_freq, animation_period=0)
         #this has been implemented to my understanding
         #pass some testing data to help it BESURE TO NOT HAVE THIS BE A PERMINATE THING
         #TEMPORY testing data
-        temp = np.zeros(4096,dtype=np.complex)
-        temp[61] = 0.825 + 0.000j
-        self._rd_plot = RangeDopplerPlot(temp, animation_period=0)
+        self._rd_plot = RangeDopplerPlot(self._data, animation_period=0)
         #look into a plot timer for the range doppler
         self._plot_controller = DmaTimer(self._update_data, self.get_frame, self._plotting_rate)
-        #add some sensing exclusive data here
-        #probably sensing_update_data sensing_get_frame, sensing_plotting_rate
-        self._sensing_plot_controller = DmaTimer(self._update_sensing,self.get_frame,self._plotting_rate)
         
     def set_frequency(self, fs):
         self._f_plot.set_frequency(fs)
@@ -72,11 +67,15 @@ class Inspector(DefaultHierarchy):
         """Get a single buffer of time data from the logic fabric
         """
         self.data_inspector_module.reset = 0
+        print(self.data_inspector_module.reset)
         self.axi_dma.recvchannel.transfer(self.buffer)
         self.data_inspector_module.enable = 1
+        print(self.data_inspector_module.enable)
         self.axi_dma.recvchannel.wait()
         self.data_inspector_module.enable = 0
+        print(self.data_inspector_module.enable)
         self.data_inspector_module.reset = 1
+        print(self.data_inspector_module.reset)
         t_data = np.array(self.buffer) * 2**-14
         c_data = t_data[::2] + 1j * t_data[1::2]
         if self._autoscale:
@@ -84,9 +83,7 @@ class Inspector(DefaultHierarchy):
         else:
             return c_data
 
-    def _update_sensing(self, data):
-        self._data_sensing = data
-        self._rd_plot.update_data(data)  
+  
 
         
     def _update_data(self, data):
@@ -95,6 +92,7 @@ class Inspector(DefaultHierarchy):
         self._t_plot.update_data(data)
         self._c_plot.update_data(data)
         self._f_plot.update_data(data)
+        self._rd_plot.update_data(data)
     
     def spectrum_plot(self):
         return self._f_plot.get_widget()
@@ -184,12 +182,15 @@ class DataInspectorCore(DefaultIP):
     def __init__(self, description):
         super().__init__(description=description)
             
-    bindto = ['strathsdr.org:PYNQ-SDR:axis_packet_controller:1.0']
+    bindto = ['strathsdr.org:PYNQ-SDR:axis_packet_controller:1.0',
+             'user.org:ip:datainspe_ip:1.0'
+            ]
+
         
 # LUT of property addresses for our data-driven properties
 _dataInspector_props = [("reset", 0),
                         ("enable", 4),
-                        ("packetsize", 8)]
+                        ("packetsize", 0x108)]
     
 # Function to return a MMIO Getter and Setter based on a relative address
 def _create_mmio_property(addr):

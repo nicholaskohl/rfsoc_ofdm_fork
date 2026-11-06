@@ -1,0 +1,5 @@
+data_alinement/Subsystem/Subsystem --> data_alin_ip_src_Subsystem
+data_alinement/Subsystem/Subsystem1 --> data_alin_ip_src_Subsystem1
+data_alinement/Subsystem/DualPortRAM_generic --> data_alin_ip_src_DualPortRAM_generic
+data_alinement/Subsystem --> data_alin_ip_src_Subsystem_block
+data_alinement --> data_alin_ip_src_data_alinement

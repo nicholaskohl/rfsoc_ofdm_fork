@@ -303,7 +303,7 @@ class RangeDopplerPlot():
 #            raise Exception('Input data is not of type complex.')
         temp = np.array(data) 
         temp = np.resize(temp, (64, 64) )
-        temp = np.fft.fftshift(temp)
+#       temp = np.fft.fftshift(temp)
         self._data = temp
 #       self._data = data
         

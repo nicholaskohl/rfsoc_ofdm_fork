@@ -1,0 +1,5 @@
+ --> datainspe_ip_src_datainspector_hdl_top_pkg
+datainspector_hdl_top/control --> datainspe_ip_src_control
+datainspector_hdl_top/HDL_FIFO/SimpleDualPortRAM_generic --> datainspe_ip_src_SimpleDualPortRAM_generic
+datainspector_hdl_top/HDL_FIFO --> datainspe_ip_src_HDL_FIFO
+datainspector_hdl_top --> datainspe_ip_src_datainspector_hdl_top

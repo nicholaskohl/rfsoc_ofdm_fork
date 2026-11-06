@@ -1,0 +1,7 @@
+vlib work
+vcom  datainspe_ip_src_datainspector_hdl_top_pkg.vhd
+vcom  datainspe_ip_src_control.vhd
+vcom  datainspe_ip_src_SimpleDualPortRAM_generic.vhd
+vcom  datainspe_ip_src_HDL_FIFO.vhd
+vcom  datainspe_ip_src_data_inspector.vhd
+vcom  datainspe_ip_src_datainspector_hdl_top.vhd
