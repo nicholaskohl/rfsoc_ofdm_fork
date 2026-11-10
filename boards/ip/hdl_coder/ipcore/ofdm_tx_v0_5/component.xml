@@ -345,7 +345,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>3a908099</spirit:value>
+            <spirit:value>b8975746</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -361,7 +361,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>3a908099</spirit:value>
+            <spirit:value>b8975746</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1254,7 +1254,7 @@
       <spirit:file>
         <spirit:name>hdl/ofdm_tx.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_04b611ce</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_68829bee</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
     <spirit:fileSet>
@@ -1844,14 +1844,14 @@
       </xilinx:taxonomies>
       <xilinx:displayName>ofdm_tx</xilinx:displayName>
       <xilinx:definitionSource>package_project</xilinx:definitionSource>
-      <xilinx:coreRevision>2114862155</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-11-06T21:35:24Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114866768</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-11-10T02:29:09Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2024.1</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="ff5c1a07"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="e2b8b480"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="46dcb3e4"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="e145e522"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="0b466286"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="d0203a32"/>
     </xilinx:packagingInfo>
