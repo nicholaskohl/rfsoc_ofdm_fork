@@ -1,0 +1,126 @@
+%implements s51_b0_rz2kq_9_Functions "C"
+
+%function ComplexToMagnitudeAngle_setupIm_Fcn0(block) void
+%assign fcnBuff = ""
+%openfile fcnBuff
+%assign cfgTxt = ""
+%openfile cfgTxt
+int32_T i;
+/* {S!d34}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+obj->pXAbsolute = 0;
+obj->pYAbsolute = 0;
+obj->pQuadrantOut = 0;
+obj->pPipeout = 0;
+for (i = 0; i < 12; i++) {
+    /* {S!d36}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->xPipeline[i] = 0;
+    obj->yPipeline[i] = 0;
+    obj->zPipeline[i] = 0;
+    obj->pXYReversed[i] = 0U;
+}
+for (i = 0; i < 15; i++) {
+    /* {S!d38}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->validPipeline[i] = false;
+}
+for (i = 0; i < 12; i++) {
+    /* {S!d40}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->pQuadrantIn[i] = 0U;
+}
+obj->realInReg[0] = 0;
+obj->imagInReg[0] = 0;
+obj->realInReg[1] = 0;
+obj->imagInReg[1] = 0;
+obj->realInReg[2] = 0;
+obj->imagInReg[2] = 0;
+%closefile cfgTxt
+%<cfgTxt>
+%closefile fcnBuff
+%assign rtmArgSys = ::CompiledModel.System[::CompiledModel.System[::CompiledModel.RTWCGModules.RTWCGModule[9].CGSystemIdx].NonInlinedParentSystemIdx]
+%if SysFcnArgNeeded("ComplexToMagnitudeAngle_setupIm", rtmArgSys.Interface.RTMArgDef, rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "ComplexToMagnitudeAngle_setupIm"))
+%<SLibCG_AccessArg(9, 0, 1)>
+%endif
+%if SLibCG_ArgAccessed(9, 0, 1)
+%<SLibAccessArg(rtmArgSys.Interface.RTMArgDef, "ComplexToMagnitudeAngle_setupIm", rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "ComplexToMagnitudeAngle_setupIm"))>
+%endif
+%if (IsModelReferenceBaseSys(rtmArgSys) && (IsModelRefScalableBuild() || GenerateClassInterface)) ||...
+(GenerateClassInterface && SLibIsMultiInstanceServer(rtmArgSys))
+%<SLibCG_UndoAccessArg(9, 0, 1)>
+%endif
+%assign fcnProtoType = ""
+%openfile fcnProtoType
+static void ComplexToMagnitudeAngle_setupIm(\
+%assign comma = ""
+%<comma>dsphdl_ComplexToMagnitudeAngl_T *obj\
+%assign comma = ", "
+%if SLibCG_ArgAccessed(9, 0, 1)
+%<comma>%<::tSimStructType> * const %<::tSimStruct>\
+%assign comma = ", "
+%<SLibUpdateSymbolForFunction("ComplexToMagnitudeAngle_setupIm", SLibGetFcnDefinitionRTMSymbolName(), TLC_FALSE)>\
+%endif
+%closefile fcnProtoType
+%<SLibCG_SetFcnProtoType(9, 0, fcnProtoType)>
+%return fcnBuff
+%endfunction
+
+%function ComplexToMagnitudeAngle_resetIm_Fcn1(block) void
+%assign fcnBuff = ""
+%openfile fcnBuff
+%assign cfgTxt = ""
+%openfile cfgTxt
+int32_T i;
+for (i = 0; i < 12; i++) {
+    /* {S!d42}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->xPipeline[i] = 0;
+    obj->yPipeline[i] = 0;
+    obj->zPipeline[i] = 0;
+}
+for (i = 0; i < 15; i++) {
+    /* {S!d44}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->validPipeline[i] = false;
+}
+for (i = 0; i < 12; i++) {
+    /* {S!d46}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+    obj->pQuadrantIn[i] = 0U;
+    obj->pXYReversed[i] = 0U;
+}
+/* {S!d48}Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+obj->pQuadrantOut = 0;
+obj->pPipeout = 0;
+obj->pXAbsolute = 0;
+obj->pYAbsolute = 0;
+obj->realInReg[0] = 0;
+obj->imagInReg[0] = 0;
+obj->realInReg[1] = 0;
+obj->imagInReg[1] = 0;
+obj->realInReg[2] = 0;
+obj->imagInReg[2] = 0;
+%closefile cfgTxt
+%<cfgTxt>
+%closefile fcnBuff
+%assign rtmArgSys = ::CompiledModel.System[::CompiledModel.System[::CompiledModel.RTWCGModules.RTWCGModule[9].CGSystemIdx].NonInlinedParentSystemIdx]
+%if SysFcnArgNeeded("ComplexToMagnitudeAngle_resetIm", rtmArgSys.Interface.RTMArgDef, rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "ComplexToMagnitudeAngle_resetIm"))
+%<SLibCG_AccessArg(9, 1, 1)>
+%endif
+%if SLibCG_ArgAccessed(9, 1, 1)
+%<SLibAccessArg(rtmArgSys.Interface.RTMArgDef, "ComplexToMagnitudeAngle_resetIm", rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "ComplexToMagnitudeAngle_resetIm"))>
+%endif
+%if (IsModelReferenceBaseSys(rtmArgSys) && (IsModelRefScalableBuild() || GenerateClassInterface)) ||...
+(GenerateClassInterface && SLibIsMultiInstanceServer(rtmArgSys))
+%<SLibCG_UndoAccessArg(9, 1, 1)>
+%endif
+%assign fcnProtoType = ""
+%openfile fcnProtoType
+static void ComplexToMagnitudeAngle_resetIm(\
+%assign comma = ""
+%<comma>dsphdl_ComplexToMagnitudeAngl_T *obj\
+%assign comma = ", "
+%if SLibCG_ArgAccessed(9, 1, 1)
+%<comma>%<::tSimStructType> * const %<::tSimStruct>\
+%assign comma = ", "
+%<SLibUpdateSymbolForFunction("ComplexToMagnitudeAngle_resetIm", SLibGetFcnDefinitionRTMSymbolName(), TLC_FALSE)>\
+%endif
+%closefile fcnProtoType
+%<SLibCG_SetFcnProtoType(9, 1, fcnProtoType)>
+%return fcnBuff
+%endfunction
+

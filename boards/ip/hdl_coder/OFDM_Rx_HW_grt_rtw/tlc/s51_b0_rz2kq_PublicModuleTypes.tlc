@@ -1,0 +1,98 @@
+%implements s51_b0_rz2kq_PublicModuleTypes "C"
+
+%function PublicModuleTypes(block) Output
+
+
+/* Custom Type definition for MATLAB Function: '<S359>/Frame Detection' */
+#ifndef struct_tag_s1fLNyRrQNZEYlZMkViqX6B
+#define struct_tag_s1fLNyRrQNZEYlZMkViqX6B
+struct tag_s1fLNyRrQNZEYlZMkViqX6B
+{
+    boolean_T enable;
+};
+#endif /* struct_tag_s1fLNyRrQNZEYlZMkViqX6B */
+#ifndef typedef_s1fLNyRrQNZEYlZMkViqX6B_OFDM__T
+#define typedef_s1fLNyRrQNZEYlZMkViqX6B_OFDM__T
+typedef struct tag_s1fLNyRrQNZEYlZMkViqX6B s1fLNyRrQNZEYlZMkViqX6B_OFDM__T;
+#endif /* typedef_s1fLNyRrQNZEYlZMkViqX6B_OFDM__T */
+
+#ifndef struct_tag_4vAJQvf8z7Hn7g4g4SZfdC
+#define struct_tag_4vAJQvf8z7Hn7g4g4SZfdC
+struct tag_4vAJQvf8z7Hn7g4g4SZfdC
+{
+    int32_T isInitialized;
+    int32_T xPipeline[12];
+    int32_T yPipeline[12];
+    int32_T zPipeline[12];
+    boolean_T validPipeline[15];
+    int32_T pPostScale;
+    uint8_T pQuadrantIn[12];
+    uint8_T pXYReversed[12];
+    int32_T pQuadrantOut;
+    int32_T pPipeout;
+    int32_T pXAbsolute;
+    int32_T pYAbsolute;
+    int32_T realInReg[3];
+    int32_T imagInReg[3];
+};
+#endif /* struct_tag_4vAJQvf8z7Hn7g4g4SZfdC */
+#ifndef typedef_dsphdl_ComplexToMagnitudeAn_i_T
+#define typedef_dsphdl_ComplexToMagnitudeAn_i_T
+typedef struct tag_4vAJQvf8z7Hn7g4g4SZfdC dsphdl_ComplexToMagnitudeAn_i_T;
+#endif /* typedef_dsphdl_ComplexToMagnitudeAn_i_T */
+#ifndef struct_tag_7XAr0LLe1YXdm29wyxHrgC
+#define struct_tag_7XAr0LLe1YXdm29wyxHrgC
+struct tag_7XAr0LLe1YXdm29wyxHrgC
+{
+    int32_T isInitialized;
+    int16_T phaseInc;
+    int16_T phaseOff;
+    int16_T tmpAcc;
+    int16_T tmpAcc2;
+    uint8_T dither;
+    int16_T phaseQuant;
+    int16_T acc;
+    uint16_T phaseOutReg[6];
+    boolean_T validReg[6];
+    int16_T sineReg[6];
+    int16_T cosReg[6];
+    real_T pn_reg[19];
+};
+#endif /* struct_tag_7XAr0LLe1YXdm29wyxHrgC */
+#ifndef typedef_dsphdl_NCO_OFDM_Rx_HW_T
+#define typedef_dsphdl_NCO_OFDM_Rx_HW_T
+typedef struct tag_7XAr0LLe1YXdm29wyxHrgC dsphdl_NCO_OFDM_Rx_HW_T;
+#endif /* typedef_dsphdl_NCO_OFDM_Rx_HW_T */
+#ifndef struct_tag_ywtCc2ulwP14zeU4CBNIyC
+#define struct_tag_ywtCc2ulwP14zeU4CBNIyC
+struct tag_ywtCc2ulwP14zeU4CBNIyC
+{
+    int32_T isInitialized;
+    real_T pWrOutBuffer_index;
+    real_T pRdOutBuffer_index;
+    real_T pInBufferIndex;
+    int32_T pInBuffer_re[384];
+    int32_T pInBuffer_im[384];
+    real_T pInBuffer_valid[384];
+    cint32_T pOutBuffer_cmplx[768];
+    boolean_T pStartOutputPort[64];
+    boolean_T pEndOutputPort[64];
+    real_T pSimTime;
+    real_T pCurSOF;
+    real_T pSOFFifo[1024];
+    real_T pWrFifoAddr;
+    real_T pRdFifoAddr;
+    cint32_T pLastData;
+    cint32_T pInitialValue;
+    boolean_T pWrOutBuffer_roll;
+    boolean_T pRdOutBuffer_roll;
+    boolean_T pResetStart;
+    boolean_T pWrEnb;
+    boolean_T pInitialize;
+};
+#endif /* struct_tag_ywtCc2ulwP14zeU4CBNIyC */
+#ifndef typedef_dsphdl_FFT_OFDM_Rx_HW_T
+#define typedef_dsphdl_FFT_OFDM_Rx_HW_T
+typedef struct tag_ywtCc2ulwP14zeU4CBNIyC dsphdl_FFT_OFDM_Rx_HW_T;
+#endif /* typedef_dsphdl_FFT_OFDM_Rx_HW_T */
+%endfunction

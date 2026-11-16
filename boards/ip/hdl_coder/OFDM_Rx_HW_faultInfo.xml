@@ -13,8 +13,8 @@
       </symbols>
     </conditionals>
     <isEnabled>false</isEnabled>
-    <lastUpdatedAt>2026-11-10T03:14:31</lastUpdatedAt>
+    <lastUpdatedAt>2026-11-13T22:17:22</lastUpdatedAt>
     <modelName>OFDM_Rx_HW</modelName>
-    <modelUUID>131ab476-e1f1-4c26-bb9e-36086ff78a5c</modelUUID>
+    <modelUUID>dfd557c1-f071-4d1d-af8e-12045b0c6bd8</modelUUID>
   </faultinfo.FaultContainerSet>
 </MF0>

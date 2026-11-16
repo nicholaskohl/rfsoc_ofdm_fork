@@ -1,0 +1,28 @@
+%implements s51_b0_rz2kq_9_PublicModuleTypes "C"
+
+%function PublicModuleTypes(block) Output
+
+#ifndef struct_tag_l1G0jn6YpGpmrXiP97VmhC
+#define struct_tag_l1G0jn6YpGpmrXiP97VmhC
+struct tag_l1G0jn6YpGpmrXiP97VmhC
+{
+    int32_T isInitialized;
+    int32_T xPipeline[12];
+    int32_T yPipeline[12];
+    int32_T zPipeline[12];
+    boolean_T validPipeline[15];
+    uint8_T pQuadrantIn[12];
+    uint8_T pXYReversed[12];
+    int32_T pQuadrantOut;
+    int32_T pPipeout;
+    int32_T pXAbsolute;
+    int32_T pYAbsolute;
+    int32_T realInReg[3];
+    int32_T imagInReg[3];
+};
+#endif /* struct_tag_l1G0jn6YpGpmrXiP97VmhC */
+#ifndef typedef_dsphdl_ComplexToMagnitudeAngl_T
+#define typedef_dsphdl_ComplexToMagnitudeAngl_T
+typedef struct tag_l1G0jn6YpGpmrXiP97VmhC dsphdl_ComplexToMagnitudeAngl_T;
+#endif /* typedef_dsphdl_ComplexToMagnitudeAngl_T */
+%endfunction
