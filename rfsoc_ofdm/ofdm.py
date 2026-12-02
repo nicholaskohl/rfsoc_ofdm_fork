@@ -26,10 +26,10 @@ class OFDMTxCore(DefaultIP):
         
         self.modulation_dropdown = DropDown(callback=_callback_modulation,
                                             options=list(switcher.keys()),
-                                            value='16-QAM',
+                                            value='BPSK',
                                             description='Modulation Scheme: ')
         
-    bindto = ["strathsdr.org:PYNQ-SDR:ofdm_tx:0.5"]
+    bindto = ["strathsdr.org:PYNQ-SDR:ofdm_tx:0.5","user.org:ip:ofdm_tx:0.5"]
     
     @property
     def reset(self):
@@ -69,18 +69,6 @@ class OFDMTxCore(DefaultIP):
     def gain(self, gain):
         scaled_gain = int(gain*2**30)
         self.write(0x108, scaled_gain)
-    
-    @property
-    def frame_length(self):
-        return self.read(0x10C)
-    
-    @frame_length.setter
-    def frame_length(self, frame_length):
-        self.write(0x10C, frame_length)
-    
-    @property
-    def fifo_empty(self):
-        return self.read(0x110)
 
 class OFDMRxCore(DefaultIP):
     """Driver for Receiver core logic IP
@@ -89,7 +77,7 @@ class OFDMRxCore(DefaultIP):
     def __init__(self,description):
         super().__init__(description=description)
         
-    bindto = ["strathsdr.org:PYNQ-SDR:ofdm_rx:0.5"]
+    bindto = ["strathsdr.org:PYNQ-SDR:ofdm_rx:0.5","user.org:ip:ofdm_rx:0.5"]
     
     @property
     def reset(self):
@@ -106,14 +94,3 @@ class OFDMRxCore(DefaultIP):
     @reset.setter
     def receive_enable(self, enable):
         self.write(0x0, enable)
-    
-    #TODO: modScheme RW at 0x108
-    # Should eventually be removed. Better for TX to send mod scheme with each packet
-
-    @property
-    def dropped_frames_fifo(self):
-        return self.read(0x10C) & 0xFFFF
-    
-    @property
-    def dropped_frames_checksum(self):
-        return (self.read(0x10C) >> 16) & 0xFFFF
