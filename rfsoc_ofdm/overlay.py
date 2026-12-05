@@ -69,6 +69,7 @@ class Overlay(Overlay):
                            'receiver' : self.InspectorReceiver,
                            'constellation' : self.InspectorConstellation,
                            'sensing' : self.InspectorSensing}
+                           #'bits' : self.InspectorBits}
 
           
         self.initialise_receiver()

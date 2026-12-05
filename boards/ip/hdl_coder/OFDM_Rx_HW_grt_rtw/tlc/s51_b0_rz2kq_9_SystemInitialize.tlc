@@ -1,0 +1,58 @@
+%implements s51_b0_rz2kq_9_SystemInitialize "C"
+
+%function SystemInitialize(block, system) Output
+%assign cfgTxt = ""
+%openfile cfgTxt
+%assign localVarDecl = ""
+%assign _modelSS = ""
+
+%if SLibCG_FcnCallArgAccessed(9,2,1,0)
+%<SLibCG_AccessArg(9 ,2, 1)>
+%endif
+%if SLibCG_FcnCallArgAccessed(9,2,1,1)
+%<SLibCG_AccessArg(9 ,2, 0)>
+%endif
+
+%if SLibCG_FcnCallArgAccessed(9,2,0,0)
+%<SLibCG_AccessArg(9 ,2, 1)>
+%endif
+%if SLibCG_FcnCallArgAccessed(9,2,0,1)
+%<SLibCG_AccessArg(9 ,2, 0)>
+%endif
+
+/* Start for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+localDW->objisempty = true;
+localDW->obj.isInitialized = 1;
+%<(SLibCGCallSubFcn("ComplexToMagnitudeAngle_setupIm", ["&localDW->obj", "%<::tSimStruct>"], 9, 2, 0))>;
+/* InitializeConditions for MATLABSystem: '<S181>/Complex to Magnitude-Angle HDL Optimized' */
+%<(SLibCGCallSubFcn("ComplexToMagnitudeAngle_resetIm", ["&localDW->obj", "%<::tSimStruct>"], 9, 2, 1))>;
+%closefile cfgTxt
+%<cfgTxt>
+%assign rtmArgSys = ::CompiledModel.System[::CompiledModel.System[::CompiledModel.RTWCGModules.RTWCGModule[9].CGSystemIdx].NonInlinedParentSystemIdx]
+%if SysFcnArgNeeded("SystemInitialize", rtmArgSys.Interface.RTMArgDef, rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "SystemInitialize"))
+%<SLibCG_AccessArg(9, 2, 0)>
+%endif
+%if SLibCG_ArgAccessed(9, 2, 0)
+%<SLibAccessArg(rtmArgSys.Interface.RTMArgDef, "SystemInitialize", rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "SystemInitialize"))>
+%endif
+%if (IsModelReferenceBaseSys(rtmArgSys) && (IsModelRefScalableBuild() || GenerateClassInterface)) ||...
+(GenerateClassInterface && SLibIsMultiInstanceServer(rtmArgSys))
+%<SLibCG_UndoAccessArg(9, 2, 0)>
+%endif
+%<LibSetSystemField(system, "CachedSystemInitializeLocalVars", localVarDecl)>
+%endfunction
+%function SystemInitializeFcnProtoType(block, system) Output
+%assign fcnProtoType = ""
+%openfile fcnProtoType
+static void ComplextoMagnitudeAngleHDL_Init(\
+%assign comma = ""
+%if SLibCG_ArgAccessed(9, 2, 0)
+%<comma>%<::tSimStructType> * const %<::tSimStruct>\
+%assign comma = ", "
+%<SLibUpdateSymbolForFunction("ComplextoMagnitudeAngleHDL_Init", SLibGetFcnDefinitionRTMSymbolName(), TLC_FALSE)>\
+%endif
+%<comma>DW_ComplextoMagnitudeAngleHDL_T *localDW\
+%assign comma = ", "
+%closefile fcnProtoType
+%<SLibCG_SetFcnProtoType(9, 2, fcnProtoType)>
+%endfunction

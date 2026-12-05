@@ -53,10 +53,18 @@ python -m rfsoc_ofdm install
 The notebook should now be available in the `rfsoc_ofdm` folder in your Jupyter Workspace.
 It is important that you use the Chrome web browser if possible as rendering performance is important.
 
+for including the sensing in the repo, simply run the command
+```sh
+find . -name "rfsoc_ofdm"
+```
+on root to find the folder containing the RFSoC pynq-venv and replace the files in that directory with the python files in this repo. 
+Additionally replace the second jyupyter notebook with the jyupter notebook from this repo.
+install the bit and hwh files into the same directory as the 2 file.
+Finally this allows you to sense and communicate.
 ## Using the Project Files
 The following software is required to use the project files in this repository.
-- Vivado Design Suite 2020.2
-- MATLAB R2020a
+- Vivado Design Suite 2024.1
+- MATLAB R2024b
 
 ### Vivado
 This project can be built with Vivado from the command line. Open Vivado 2020.1 and execute the following into the tcl console:

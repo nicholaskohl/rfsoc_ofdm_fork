@@ -1,0 +1,16 @@
+%implements s51_b0_rz2kq_ModuleConstants "C"
+
+%function ModuleConstants(block) Output
+
+
+/* Named constants for Chart: '<S53>/Chart' */
+#define OFDM_Rx_HW_IN_CHECKSUM ((uint8_T)1U)
+#define OFDM_Rx_HW_IN_CONTROL ((uint8_T)2U)
+#define OFDM_Rx_HW_IN_IDLE ((uint8_T)3U)
+#define OFDM_Rx_HW_IN_NO_ACTIVE_CHILD ((uint8_T)0U)
+#define OFDM_Rx_HW_IN_PAYLOAD ((uint8_T)4U)
+#define OFDM_Rx_HW_IN_PRE1 ((uint8_T)5U)
+#define OFDM_Rx_HW_IN_PRE2 ((uint8_T)6U)
+#define OFDM_Rx_HW_IN_PRE3 ((uint8_T)7U)
+#define OFDM_Rx_HW_IN_PRE4 ((uint8_T)8U)
+%endfunction

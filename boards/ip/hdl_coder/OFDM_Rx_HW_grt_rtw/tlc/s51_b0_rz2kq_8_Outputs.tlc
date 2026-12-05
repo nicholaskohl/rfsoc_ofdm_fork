@@ -1,0 +1,65 @@
+%implements s51_b0_rz2kq_8_Outputs "C"
+
+%function Outputs(block, system) Output
+%assign cfgTxt = ""
+%openfile cfgTxt
+%assign localVarDecl = ""
+if (rtu_ctrl == 0) {
+    localB->xout = rtu_xin;
+    localB->yout = rtu_yin;
+} else if (rtu_ctrl == 1) {
+    localB->xout = rtu_yin;
+    localB->yout = -rtu_xin;
+    if (-rtu_xin > 1048575) {
+        localB->yout = 1048575;
+    } else if (-rtu_xin < -1048576) {
+        localB->yout = -1048576;
+    }
+} else if (rtu_ctrl == 2) {
+    localB->xout = -rtu_yin;
+    if (-rtu_yin > 1048575) {
+        localB->xout = 1048575;
+    } else if (-rtu_yin < -1048576) {
+        localB->xout = -1048576;
+    }
+    localB->yout = rtu_xin;
+} else {
+    localB->xout = rtu_xin;
+    localB->yout = rtu_yin;
+}
+%closefile cfgTxt
+%<cfgTxt>
+%assign rtmArgSys = ::CompiledModel.System[::CompiledModel.System[::CompiledModel.RTWCGModules.RTWCGModule[8].CGSystemIdx].NonInlinedParentSystemIdx]
+%if SysFcnArgNeeded("Output", rtmArgSys.Interface.RTMArgDef, rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "Output"))
+%<SLibCG_AccessArg(8, 0, 0)>
+%endif
+%if SLibCG_ArgAccessed(8, 0, 0)
+%<SLibAccessArg(rtmArgSys.Interface.RTMArgDef, "Output", rtmArgSys.CurrentTID, FcnSysModuleIsRateGrouping(rtmArgSys, "Output"))>
+%endif
+%if (IsModelReferenceBaseSys(rtmArgSys) && (IsModelRefScalableBuild() || GenerateClassInterface)) ||...
+(GenerateClassInterface && SLibIsMultiInstanceServer(rtmArgSys))
+%<SLibCG_UndoAccessArg(8, 0, 0)>
+%endif
+%<LibSetSystemField(system, "CachedOutputLocalVars", localVarDecl)>
+%endfunction
+%function OutputsFcnProtoType(block, system) Output
+%assign fcnProtoType = ""
+%openfile fcnProtoType
+static void OFDM_Rx_HW_QUAD_MAP1(\
+%assign comma = ""
+%if SLibCG_ArgAccessed(8, 0, 0)
+%<comma>%<::tSimStructType> * const %<::tSimStruct>\
+%assign comma = ", "
+%<SLibUpdateSymbolForFunction("OFDM_Rx_HW_QUAD_MAP1", SLibGetFcnDefinitionRTMSymbolName(), TLC_FALSE)>\
+%endif
+%<comma>int32_T rtu_xin\
+%assign comma = ", "
+%<comma>int32_T rtu_yin\
+%assign comma = ", "
+%<comma>uint8_T rtu_ctrl\
+%assign comma = ", "
+%<comma>B_QUAD_MAP1_OFDM_Rx_HW_T *localB\
+%assign comma = ", "
+%closefile fcnProtoType
+%<SLibCG_SetFcnProtoType(8, 0, fcnProtoType)>
+%endfunction

@@ -35,8 +35,6 @@ class Inspector(DefaultHierarchy):
         self._c_plot = ConstellationPlot(self._data, animation_period=0)
         self._f_plot = SpectrumAnalyser(self._data, fs=sample_freq, animation_period=0)
         #this has been implemented to my understanding
-        #pass some testing data to help it BESURE TO NOT HAVE THIS BE A PERMINATE THING
-        #TEMPORY testing data
         self._rd_plot = RangeDopplerPlot(self._data, animation_period=0)
         #look into a plot timer for the range doppler
         self._plot_controller = DmaTimer(self._update_data, self.get_frame, self._plotting_rate)
@@ -67,15 +65,11 @@ class Inspector(DefaultHierarchy):
         """Get a single buffer of time data from the logic fabric
         """
         self.data_inspector_module.reset = 0
-        print(self.data_inspector_module.reset)
         self.axi_dma.recvchannel.transfer(self.buffer)
         self.data_inspector_module.enable = 1
-        print(self.data_inspector_module.enable)
         self.axi_dma.recvchannel.wait()
         self.data_inspector_module.enable = 0
-        print(self.data_inspector_module.enable)
         self.data_inspector_module.reset = 1
-        print(self.data_inspector_module.reset)
         t_data = np.array(self.buffer) * 2**-14
         c_data = t_data[::2] + 1j * t_data[1::2]
         if self._autoscale:
@@ -117,7 +111,7 @@ class Inspector(DefaultHierarchy):
     
     @staticmethod
     def checkhierarchy(description):
-        if 'axi_dma' in description['ip'] \
+        if ('axi_dma' in description['ip'] or 'axi_dma_0' in description['ip']) \
            and 'data_inspector_module' in description['ip']:
             return True
         return False

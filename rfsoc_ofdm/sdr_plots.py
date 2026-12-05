@@ -286,7 +286,7 @@ class RangeDopplerPlot():
         self._plot = go.FigureWidget(
             layout = self._layout,
             data = [ go.Heatmap(z=np.abs(self._data), 
-                    colorbar=dict(title="magnitude"))
+                    colorbar=dict(title="magnitude"),zmax=2.8,zmin=0)
                ]
               )
     def set_axisrange(self, axisrange):
@@ -303,7 +303,7 @@ class RangeDopplerPlot():
 #            raise Exception('Input data is not of type complex.')
         temp = np.array(data) 
         temp = np.resize(temp, (64, 64) )
-#       temp = np.fft.fftshift(temp)
+        temp = np.fft.fftshift(temp)
         self._data = temp
 #       self._data = data
         
